@@ -61,7 +61,6 @@ Lett-_Uce_Eat-API-shubham/
 │   └── start.sh                   # Starts Gunicorn with configurable workers, threads & timeouts
 ├── scripts/
 │   └── run_maintenance.py         # Standalone CLI runner for Split Bill maintenance jobs
-├── api-testing-documentation/     # Hoppscotch collection, environment, test payloads & PDF manual
 ├── Dockerfile                     # Python 3.13-slim production image
 ├── docker-compose.yml             # web, redis, celery_worker, and celery_beat services
 ├── manage.py
