@@ -1,0 +1,56 @@
+name: lettuce-eat
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lettuce-eat:latest
+    command: /app/docker/start.sh
+    volumes:
+      - .:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  celery_worker:
+    image: lettuce-eat:latest
+    command: celery -A config.celery worker --loglevel=info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  celery_beat:
+    image: lettuce-eat:latest
+    command: celery -A config.celery beat --loglevel=info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  static_volume:
+  media_volume:
