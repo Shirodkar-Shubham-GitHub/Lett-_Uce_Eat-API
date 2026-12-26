@@ -1,0 +1,38 @@
+# Python / Django
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.pot
+env/
+venv/
+.venv/
+
+# Database & Schedules
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+celerybeat-schedule
+celerybeat-schedule.*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Static & Media
+/static/
+media/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
